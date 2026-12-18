@@ -1,14 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:best-practices"],
-  "ignorePresets": ["security:minimumReleaseAgeNpm"],
-  "minimumReleaseAge": "7 days",
-  "internalChecksFilter": "strict",
-  "packageRules": [
-    {
-      "description": "Skip minimum release age for unsupported pin updates",
-      "matchUpdateTypes": ["pin", "pinDigest"],
-      "minimumReleaseAge": null
-    }
-  ]
+  "extends": ["local>urth-inc/renovate-config"]
 }
