@@ -4,11 +4,21 @@
   "ignorePresets": ["security:minimumReleaseAgeNpm"],
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
+  "platformAutomerge": false,
+  "vulnerabilityAlerts": {
+    "automerge": true,
+    "labels": ["security"]
+  },
   "packageRules": [
     {
-      "description": "Skip minimum release age for unsupported pin updates",
-      "matchUpdateTypes": ["pin", "pinDigest"],
+      "description": "Skip minimum release age for updates without a release timestamp (lock file maintenance, pin, pinDigest). pnpm enforces minimumReleaseAge from pnpm-workspace.yaml during lock file maintenance.",
+      "matchUpdateTypes": ["lockFileMaintenance", "pin", "pinDigest"],
       "minimumReleaseAge": null
+    },
+    {
+      "description": "Raise transitive dependencies within their parents' ranges through lock file maintenance instead of overrides, ahead of other updates.",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "prPriority": 10
     }
   ]
 }
