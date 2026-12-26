@@ -21,7 +21,7 @@
     "@changesets/cli": "2.31.1",
     "@types/node": "24.19.5",
     "@types/phoenix": "1.6.7",
-    "@types/ws": "8.18.1",
+    "@types/ws": "8.18.2",
     "@vitest/coverage-v8": "4.1.10",
     "@vitest/ui": "4.1.10",
     "happy-dom": "21.0.4",
